@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-threat-intelligence
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.cybercrimeiocregistry.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-threat-intelligence")
+  (:iri-base "https://itonami.cloud/ns/cybercrime-ioc-registry#")
+
+  (class :cybercrime-ioc-registry/IndicatorOfCompromise
+    (:extends [:kotoba/Resource])
+    (:implements [:cybercrime-ioc-registry/DomainGovernedArtifact])
+    (:primary-key :cybercrime-ioc-registry/entityId)
+    (:required [:cybercrime-ioc-registry/entityId :cybercrime-ioc-registry/indicatorType :cybercrime-ioc-registry/indicatorValue :cybercrime-ioc-registry/confidenceScore :cybercrime-ioc-registry/tlpClass :cybercrime-ioc-registry/firstSeen :cybercrime-ioc-registry/lastUpdated])
+    (:invariant "tlpClass ∈ {TLP:RED, TLP:AMBER, TLP:GREEN, TLP:WHITE} ∧ confidenceScore ≥ 0.0 ∧ confidenceScore ≤ 1.0")
+    (:meaning "Enforces that every IndicatorOfCompromise must carry a valid TLP classification and confidence score within the [0.0, 1.0] range before bein"))
+
+  (class :cybercrime-ioc-registry/ThreatSourceFeed
+    (:extends [:kotoba/Resource])
+    (:implements [:cybercrime-ioc-registry/DomainGovernedArtifact])
+    (:primary-key :cybercrime-ioc-registry/entityId)
+    (:required [:cybercrime-ioc-registry/entityId :cybercrime-ioc-registry/feedName :cybercrime-ioc-registry/feedUrl :cybercrime-ioc-registry/supportedIndicatorTypes :cybercrime-ioc-registry/reliabilityTier :cybercrime-ioc-registry/lastPolled :cybercrime-ioc-registry/isEnabled])
+    (:invariant "∀ indicator ∈ IndicatorOfCompromise : ∃ feed ∈ ThreatSourceFeed : sourceFeedProvidesIndicator(feed, indicator)")
+    (:meaning "Guarantees that every IndicatorOfCompromise is traceable to at least one ThreatSourceFeed, preserving the chain of custody for indicator dat"))
+
+  (class :cybercrime-ioc-registry/ThreatCampaign
+    (:extends [:kotoba/Resource])
+    (:implements [:cybercrime-ioc-registry/DomainGovernedArtifact])
+    (:primary-key :cybercrime-ioc-registry/entityId)
+    (:required [:cybercrime-ioc-registry/entityId :cybercrime-ioc-registry/campaignName :cybercrime-ioc-registry/campaignDescription :cybercrime-ioc-registry/severityLevel :cybercrime-ioc-registry/status :cybercrime-ioc-registry/startedAt :cybercrime-ioc-registry/endedAt])
+    (:invariant "campaign.status = retired → ∀ i ∈ campaign.indicators : i.isActive = false ∧ ∀ a ∈ campaign.actors : a.attributionConfidence < 0.5")
+    (:meaning "Ensures that a ThreatCampaign cannot transition to retired status while still containing active indicators or linked active threat actors."))
+
+  (class :cybercrime-ioc-registry/ThreatActor
+    (:extends [:kotoba/Resource])
+    (:implements [:cybercrime-ioc-registry/DomainGovernedArtifact])
+    (:primary-key :cybercrime-ioc-registry/entityId)
+    (:required [:cybercrime-ioc-registry/entityId :cybercrime-ioc-registry/actorAlias :cybercrime-ioc-registry/actorType :cybercrime-ioc-registry/attributionConfidence :cybercrime-ioc-registry/knownTactics :cybercrime-ioc-registry/firstObserved])
+    (:invariant "∀ v ∈ VulnerabilityRecord : v.cveId matches /^CVE-'d{4}-'d{4,}$/ ∧ (v.exploitAvailable = true → v.severity ∈ {critical, high})")
+    (:meaning "Maintains referential integrity between campaigns and vulnerabilities, ensuring that only valid CVE identifiers are linked and that exploit"))
+
+  (class :cybercrime-ioc-registry/VulnerabilityRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:cybercrime-ioc-registry/DomainGovernedArtifact])
+    (:primary-key :cybercrime-ioc-registry/entityId)
+    (:required [:cybercrime-ioc-registry/entityId :cybercrime-ioc-registry/cveId :cybercrime-ioc-registry/cvssScore :cybercrime-ioc-registry/severity :cybercrime-ioc-registry/affectedProducts :cybercrime-ioc-registry/disclosedAt :cybercrime-ioc-registry/exploitAvailable])
+    (:invariant "collectionRun.indicatorsIngested ≥ 0 ∧ collectionRun.indicatorsUpdated ≥ 0 ∧ collectionRun.indicatorsRetired ≥ 0 ∧ collectionRun.runStatus ∈")
+    (:meaning "Requires that every CollectionRun records its full ingestion metrics and is linked to the source feeds it polled, enabling reproducible audi"))
+
+  (class :cybercrime-ioc-registry/CollectionRun
+    (:extends [:kotoba/Resource])
+    (:implements [:cybercrime-ioc-registry/DomainGovernedArtifact])
+    (:primary-key :cybercrime-ioc-registry/entityId)
+    (:required [:cybercrime-ioc-registry/entityId :cybercrime-ioc-registry/runTimestamp :cybercrime-ioc-registry/indicatorsIngested :cybercrime-ioc-registry/indicatorsUpdated :cybercrime-ioc-registry/indicatorsRetired :cybercrime-ioc-registry/runStatus :cybercrime-ioc-registry/durationSeconds])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A single execution of the indicator collector that ingests new indicators from one or more threat source feeds."))
+
+  (relation :cybercrime-ioc-registry/sourceFeedProvidesIndicator
+    (:from :cybercrime-ioc-registry/ThreatSourceFeed)
+    (:to :cybercrime-ioc-registry/IndicatorOfCompromise)
+    (:foreign-key :cybercrime-ioc-registry/entityId))
+
+  (relation :cybercrime-ioc-registry/campaignContainsIndicator
+    (:from :cybercrime-ioc-registry/ThreatCampaign)
+    (:to :cybercrime-ioc-registry/IndicatorOfCompromise)
+    (:foreign-key :cybercrime-ioc-registry/entityId))
+
+  (relation :cybercrime-ioc-registry/actorOperatesCampaign
+    (:from :cybercrime-ioc-registry/ThreatActor)
+    (:to :cybercrime-ioc-registry/ThreatCampaign)
+    (:foreign-key :cybercrime-ioc-registry/entityId))
+
+  (relation :cybercrime-ioc-registry/campaignExploitsVulnerability
+    (:from :cybercrime-ioc-registry/ThreatCampaign)
+    (:to :cybercrime-ioc-registry/VulnerabilityRecord)
+    (:foreign-key :cybercrime-ioc-registry/entityId))
+
+  (relation :cybercrime-ioc-registry/collectionRunIngestedIndicator
+    (:from :cybercrime-ioc-registry/CollectionRun)
+    (:to :cybercrime-ioc-registry/IndicatorOfCompromise)
+    (:foreign-key :cybercrime-ioc-registry/entityId))
+
+  (action :cybercrime-ioc-registry/register-indicator
+    (:target :cybercrime-ioc-registry/IndicatorOfCompromise)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new IOC indicator into the registry with confidence score and TLP classification."))
+
+  (action :cybercrime-ioc-registry/retire-indicator
+    (:target :cybercrime-ioc-registry/IndicatorOfCompromise)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an existing indicator as inactive when it is no longer considered relevant or has been superseded."))
+
+  (action :cybercrime-ioc-registry/update-confidence-score
+    (:target :cybercrime-ioc-registry/IndicatorOfCompromise)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adjusts the confidence score of an indicator based on new corroborating evidence or contradicting intelligence."))
+
+  (action :cybercrime-ioc-registry/activate-source-feed
+    (:target :cybercrime-ioc-registry/ThreatSourceFeed)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enables polling of a threat source feed to begin ingesting new indicators."))
+
+  (action :cybercrime-ioc-registry/escalate-campaign-severity
+    (:target :cybercrime-ioc-registry/ThreatCampaign)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raises the severity level of a threat campaign based on expanded scope or increased impact."))
+
+  (action :cybercrime-ioc-registry/attribute-actor-to-campaign
+    (:target :cybercrime-ioc-registry/ThreatActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Links a threat actor to a specific campaign with an attribution confidence score."))
+
+)

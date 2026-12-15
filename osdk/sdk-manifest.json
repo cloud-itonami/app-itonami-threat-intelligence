@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-threat-intelligence-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiThreatIntelligence",
+  "ontologySha256": "d93b1de98913affff247aeae5cd2a6fd6d406e487f7321e119b692172abd2719",
+  "ontologyMetadataSha256": "80a28ef03f33533f3b9112d56ba9c13ab1657601e49fe8d7db6c652b0ff617ca",
+  "sdkTreeSha256": "fdd0f3cce98de9f0bce70a25bd15b9fadfd91baf99ca52be3b47cb0be24b9b9d",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "69afe818c915a871d30f68b415d49f3ad35c1f824b3fc6b552c3c1ffc8409d23"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "13a1d175d58d64be5d83826ce4cf3bd01962080a806901b0bd463d8e7fe221af"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "98fd77e386e415f82f1209eb5194bc94c1adae661f3b3a372a4a1693d2024b52"
+    },
+    {
+      "path": "sdk/ontology/actions/activateSourceFeed.ts",
+      "sha256": "cf114285f44cbf54bebbf28477df67100dc6daac7316695b52dc0366c576e2cb"
+    },
+    {
+      "path": "sdk/ontology/actions/attributeActorToCampaign.ts",
+      "sha256": "5854b38b1c4e79d14956f90ce5852aa731618b97cd4a9aeb3e75c1c02975b2d3"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateCampaignSeverity.ts",
+      "sha256": "26561362c1cc03b0df60dc12a8c10f6af944631005dc81a8bb9e9b2e1d013b65"
+    },
+    {
+      "path": "sdk/ontology/actions/registerIndicator.ts",
+      "sha256": "77e25e766ea027aef5bed412f08c0f8da6fbd6ac118f345fe00d05553e7478fa"
+    },
+    {
+      "path": "sdk/ontology/actions/retireIndicator.ts",
+      "sha256": "5d978d18e8d6a7ff32972225569b98a17ac847f51b76ac3e5bdf8026eae66159"
+    },
+    {
+      "path": "sdk/ontology/actions/updateConfidenceScore.ts",
+      "sha256": "db0ae34288bf155050664184d2086d8b867ea5b5cb6be9335ec9f3c46e53440a"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b1ff8bd1de5ef409d35f8716d0597cd04c9a1f8edbc5d6c4f97e3eb2a0dcb1c7"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ee832b6ca3e1a193506eaef6c4695e26bde33c35b3dc93e94da091578e1dc594"
+    },
+    {
+      "path": "sdk/ontology/objects/CollectionRun.ts",
+      "sha256": "7c63138e4950093c54c4bed0038cb5003527318cccd4b1b10d9f3554a45618eb"
+    },
+    {
+      "path": "sdk/ontology/objects/IndicatorOfCompromise.ts",
+      "sha256": "58f58f5d26b7d401339359241dbb5ef7997553513a444eae27168f230b9f9aca"
+    },
+    {
+      "path": "sdk/ontology/objects/ThreatActor.ts",
+      "sha256": "5f3efe841f05d70886bbaf3938ae354e8a1bc36428d2d4561d16434fad92b0e4"
+    },
+    {
+      "path": "sdk/ontology/objects/ThreatCampaign.ts",
+      "sha256": "7f6c21868b0b894dbf7b5b328a4e1889400d9c96b327ba9f370f5f21c6fdb220"
+    },
+    {
+      "path": "sdk/ontology/objects/ThreatSourceFeed.ts",
+      "sha256": "62e2b083704cd0bf320b13d6b2c4c408bdf4ff4bac90055854057c866b016173"
+    },
+    {
+      "path": "sdk/ontology/objects/VulnerabilityRecord.ts",
+      "sha256": "a8915dac303a6005acb95ed2fe7969a90ce906d26bf5a7d1dead6cb58f77eb6c"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
