@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,60 +34,101 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-threat-intelligence under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objIndicatorOfCompromise = defineObject({
   apiName: "IndicatorOfCompromise",
-  displayName: "IOC Indicator",
-  pluralDisplayName: "IOC Indicators",
-  description: "A single cybercrime-related indicator of compromise such as an IP address, domain, URL, file hash, email address, or CVE identifier.",
+  displayName: "Indicator of Compromise",
+  pluralDisplayName: "Indicator of Compromises",
+  description: "A single IOC artifact (IP, domain, URL, file hash, email, or CVE) registered in the threat intelligence registry with confidence and TLP classification.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -94,62 +138,15 @@ export const objIndicatorOfCompromise = defineObject({
     indicatorValue: str(),
     confidenceScore: dbl(),
     tlpClass: str(),
+    sourceFeedId: str(),
     firstSeen: ts(),
-    lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objThreatSourceFeed = defineObject({
-  apiName: "ThreatSourceFeed",
-  displayName: "Threat Source Feed",
-  pluralDisplayName: "Threat Source Feeds",
-  description: "A public threat intelligence feed from which indicators are collected, such as abuse.ch, AlienVault OTX, or MISP.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    feedName: str(),
-    feedUrl: str(),
-    supportedIndicatorTypes: str(),
-    reliabilityTier: str(),
-    lastPolled: ts(),
-    isEnabled: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objThreatCampaign = defineObject({
-  apiName: "ThreatCampaign",
-  displayName: "Threat Campaign",
-  pluralDisplayName: "Threat Campaigns",
-  description: "A coordinated cybercrime campaign or operation that groups related indicators and actors under a common objective.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    campaignName: str(),
-    campaignDescription: str(),
-    severityLevel: str(),
-    status: str(),
-    startedAt: ts(),
-    endedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -159,46 +156,80 @@ export const objThreatActor = defineObject({
   apiName: "ThreatActor",
   displayName: "Threat Actor",
   pluralDisplayName: "Threat Actors",
-  description: "A known cybercrime actor, group, or entity associated with one or more campaigns and indicators.",
+  description: "A known cybercrime actor or group tracked in the intelligence registry with attribution metadata.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    actorAlias: str(),
-    actorType: str(),
+    actorName: str(),
+    actorAliases: str(),
     attributionConfidence: dbl(),
-    knownTactics: str(),
     firstObserved: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastActivity: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objVulnerabilityRecord = defineObject({
-  apiName: "VulnerabilityRecord",
-  displayName: "Vulnerability Record",
-  pluralDisplayName: "Vulnerability Records",
-  description: "A publicly disclosed vulnerability or CVE entry that may be exploited by threat actors and campaigns.",
+export const objThreatCampaign = defineObject({
+  apiName: "ThreatCampaign",
+  displayName: "Threat Campaign",
+  pluralDisplayName: "Threat Campaigns",
+  description: "A coordinated threat operation grouping multiple indicators and actors under a common objective.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    cveId: str(),
-    cvssScore: dbl(),
-    severity: str(),
-    affectedProducts: str(),
-    disclosedAt: ts(),
-    exploitAvailable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    campaignName: str(),
+    severityLevel: str(),
+    objective: str(),
+    startedAt: ts(),
+    lastUpdated: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objThreatSourceFeed = defineObject({
+  apiName: "ThreatSourceFeed",
+  displayName: "Threat Source Feed",
+  pluralDisplayName: "Threat Source Feeds",
+  description: "A registered external intelligence feed that contributes indicators to the registry.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    feedName: str(),
+    feedUrl: str(),
+    supportedIndicatorTypes: str(),
+    lastCollectionRun: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -208,100 +239,152 @@ export const objCollectionRun = defineObject({
   apiName: "CollectionRun",
   displayName: "Collection Run",
   pluralDisplayName: "Collection Runs",
-  description: "A single execution of the indicator collector that ingests new indicators from one or more threat source feeds.",
+  description: "A single execution of a source feed collector, tracking ingestion metrics and outcomes.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     runTimestamp: ts(),
-    indicatorsIngested: int(),
-    indicatorsUpdated: int(),
-    indicatorsRetired: int(),
-    runStatus: str(),
-    durationSeconds: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    indicatorsCollected: int(),
+    indicatorsNew: int(),
+    indicatorsDeduplicated: int(),
+    status: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkSourceFeedProvidesIndicator = defineLink({
-  apiName: "sourceFeedProvidesIndicator",
+export const objVulnerabilityRecord = defineObject({
+  apiName: "VulnerabilityRecord",
+  displayName: "Vulnerability Record",
+  pluralDisplayName: "Vulnerability Records",
+  description: "A CVE or known vulnerability entry linked to indicators and campaigns for exploit tracking.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    cveId: str(),
+    severityScore: dbl(),
+    description: str(),
+    publishedAt: ts(),
+    exploitedInCampaign: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkIndicatorAttributedToActor = defineLink({
+  apiName: "indicatorAttributedToActor",
+  one: {
+    object: objIndicatorOfCompromise,
+    metadata: {
+      apiName: "indicators",
+      displayName: "indicators",
+      pluralDisplayName: "indicators",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objThreatActor,
+    metadata: {
+      apiName: "attributedActor",
+      displayName: "attributedActor",
+      pluralDisplayName: "attributedActor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkIndicatorPartOfCampaign = defineLink({
+  apiName: "indicatorPartOfCampaign",
+  one: {
+    object: objIndicatorOfCompromise,
+    metadata: {
+      apiName: "indicatorsViaIndicatorPartOfCampaign",
+      displayName: "indicatorsViaIndicatorPartOfCampaign",
+      pluralDisplayName: "indicatorsViaIndicatorPartOfCampaign",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objThreatCampaign,
+    metadata: {
+      apiName: "parentCampaign",
+      displayName: "parentCampaign",
+      pluralDisplayName: "parentCampaign",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSourceFeedProducedIndicator = defineLink({
+  apiName: "sourceFeedProducedIndicator",
   one: {
     object: objThreatSourceFeed,
     metadata: {
-      apiName: "indicators",
-      displayName: "indicators",
-      pluralDisplayName: "indicators",
+      apiName: "producedIndicators",
+      displayName: "producedIndicators",
+      pluralDisplayName: "producedIndicators",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objIndicatorOfCompromise,
     metadata: {
-      apiName: "sourceFeeds",
-      displayName: "sourceFeeds",
-      pluralDisplayName: "sourceFeeds",
+      apiName: "sourceFeed",
+      displayName: "sourceFeed",
+      pluralDisplayName: "sourceFeed",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCampaignContainsIndicator = defineLink({
-  apiName: "campaignContainsIndicator",
+export const linkCollectionRunForFeed = defineLink({
+  apiName: "collectionRunForFeed",
   one: {
-    object: objThreatCampaign,
+    object: objCollectionRun,
     metadata: {
-      apiName: "indicators",
-      displayName: "indicators",
-      pluralDisplayName: "indicators",
+      apiName: "collectionRuns",
+      displayName: "collectionRuns",
+      pluralDisplayName: "collectionRuns",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objIndicatorOfCompromise,
+    object: objThreatSourceFeed,
     metadata: {
-      apiName: "campaigns",
-      displayName: "campaigns",
-      pluralDisplayName: "campaigns",
+      apiName: "sourceFeed",
+      displayName: "sourceFeed",
+      pluralDisplayName: "sourceFeed",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkActorOperatesCampaign = defineLink({
-  apiName: "actorOperatesCampaign",
+export const linkVulnerabilityExploitedInCampaign = defineLink({
+  apiName: "vulnerabilityExploitedInCampaign",
   one: {
-    object: objThreatActor,
-    metadata: {
-      apiName: "campaigns",
-      displayName: "campaigns",
-      pluralDisplayName: "campaigns",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objThreatCampaign,
-    metadata: {
-      apiName: "actors",
-      displayName: "actors",
-      pluralDisplayName: "actors",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkCampaignExploitsVulnerability = defineLink({
-  apiName: "campaignExploitsVulnerability",
-  one: {
-    object: objThreatCampaign,
+    object: objVulnerabilityRecord,
     metadata: {
       apiName: "vulnerabilities",
       displayName: "vulnerabilities",
@@ -310,45 +393,68 @@ export const linkCampaignExploitsVulnerability = defineLink({
     },
   },
   toMany: {
-    object: objVulnerabilityRecord,
+    object: objThreatCampaign,
     metadata: {
-      apiName: "campaigns",
-      displayName: "campaigns",
-      pluralDisplayName: "campaigns",
+      apiName: "exploitingCampaign",
+      displayName: "exploitingCampaign",
+      pluralDisplayName: "exploitingCampaign",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCollectionRunIngestedIndicator = defineLink({
-  apiName: "collectionRunIngestedIndicator",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "threatIntelligenceIocRegistryToRepositoryAnchor",
   one: {
-    object: objCollectionRun,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "ingestedIndicators",
-      displayName: "ingestedIndicators",
-      pluralDisplayName: "ingestedIndicators",
+      apiName: "threatIntelligenceIocRegistryGovernedRecords",
+      displayName: "threatIntelligenceIocRegistryGovernedRecords",
+      pluralDisplayName: "threatIntelligenceIocRegistryGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objIndicatorOfCompromise,
     metadata: {
-      apiName: "collectionRuns",
-      displayName: "collectionRuns",
-      pluralDisplayName: "collectionRuns",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "threatIntelligenceIocRegistryToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "threatIntelligenceIocRegistryDomainItems",
+      displayName: "threatIntelligenceIocRegistryDomainItems",
+      pluralDisplayName: "threatIntelligenceIocRegistryDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIndicatorOfCompromise,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterIndicator = defineCreateObjectAction({
   objectType: objIndicatorOfCompromise,
   apiName: "register-indicator",
   displayName: "Register Indicator",
-  description: "Registers a new IOC indicator into the registry with confidence score and TLP classification.",
+  description: "Create a new IOC record in the registry with confidence score, TLP classification, and source feed attribution.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -367,7 +473,7 @@ export const actionRetireIndicator = defineCreateObjectAction({
   objectType: objIndicatorOfCompromise,
   apiName: "retire-indicator",
   displayName: "Retire Indicator",
-  description: "Marks an existing indicator as inactive when it is no longer considered relevant or has been superseded.",
+  description: "Mark an indicator as inactive and record the retirement timestamp, removing it from active query results.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -386,7 +492,7 @@ export const actionUpdateConfidenceScore = defineCreateObjectAction({
   objectType: objIndicatorOfCompromise,
   apiName: "update-confidence-score",
   displayName: "Update Confidence Score",
-  description: "Adjusts the confidence score of an indicator based on new corroborating evidence or contradicting intelligence.",
+  description: "Revise the confidence score on an existing indicator based on new analyst assessment or corroborating evidence.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -405,7 +511,7 @@ export const actionActivateSourceFeed = defineCreateObjectAction({
   objectType: objThreatSourceFeed,
   apiName: "activate-source-feed",
   displayName: "Activate Source Feed",
-  description: "Enables polling of a threat source feed to begin ingesting new indicators.",
+  description: "Enable a source feed for automated collection, setting its active flag and egress posture.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -420,17 +526,17 @@ export const actionActivateSourceFeed = defineCreateObjectAction({
   },
 });
 
-export const actionEscalateCampaignSeverity = defineCreateObjectAction({
+export const actionAttributeActorToCampaign = defineCreateObjectAction({
   objectType: objThreatCampaign,
-  apiName: "escalate-campaign-severity",
-  displayName: "Escalate Campaign Severity",
-  description: "Raises the severity level of a threat campaign based on expanded scope or increased impact.",
+  apiName: "attribute-actor-to-campaign",
+  displayName: "Attribute Actor to Campaign",
+  description: "Link a threat actor to a campaign with attribution confidence, establishing the actor-campaign relationship.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     campaignName: reqStr(),
-    campaignDescription: reqStr(),
     severityLevel: reqStr(),
+    objective: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -439,17 +545,17 @@ export const actionEscalateCampaignSeverity = defineCreateObjectAction({
   },
 });
 
-export const actionAttributeActorToCampaign = defineCreateObjectAction({
-  objectType: objThreatActor,
-  apiName: "attribute-actor-to-campaign",
-  displayName: "Attribute Actor to Campaign",
-  description: "Links a threat actor to a specific campaign with an attribution confidence score.",
+export const actionEscalateCampaignSeverity = defineCreateObjectAction({
+  objectType: objThreatCampaign,
+  apiName: "escalate-campaign-severity",
+  displayName: "Escalate Campaign Severity",
+  description: "Raise the severity level of an active campaign based on expanded scope or confirmed impact.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    actorAlias: reqStr(),
-    actorType: reqStr(),
-    attributionConfidence: reqDbl(),
+    campaignName: reqStr(),
+    severityLevel: reqStr(),
+    objective: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { IndicatorOfCompromise } from './IndicatorOfCompromise.js';
+import type { CollectionRun } from './CollectionRun.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,6 +18,7 @@ import type {
 
 export namespace ThreatSourceFeed {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -24,18 +26,26 @@ export namespace ThreatSourceFeed {
     | 'feedName'
     | 'feedUrl'
     | 'governanceStatus'
-    | 'isEnabled'
-    | 'lastPolled'
-    | 'reliabilityTier'
+    | 'isActive'
+    | 'lastCollectionRun'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'supportedIndicatorTypes'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly indicators: IndicatorOfCompromise.ObjectSet;
+    readonly producedIndicators: IndicatorOfCompromise.ObjectSet;
+    readonly sourceFeed: $SingleLinkAccessor<CollectionRun>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,21 +91,27 @@ export namespace ThreatSourceFeed {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnabled'
+     *   display name: 'IsActive'
      */
-    readonly isEnabled: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastPolled'
+     *   display name: 'LastCollectionRun'
      */
-    readonly lastPolled: $PropType['timestamp'] | undefined;
+    readonly lastCollectionRun: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReliabilityTier'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reliabilityTier: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +160,7 @@ export interface ThreatSourceFeed extends $ObjectTypeDefinition {
     strictProps: ThreatSourceFeed.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ThreatSourceFeed';
-    description: 'A public threat intelligence feed from which indicators are collected, such as abuse.ch, AlienVault OTX, or MISP.';
+    description: 'A registered external intelligence feed that contributes indicators to the registry.';
     displayName: 'Threat Source Feed';
     icon: {
       type: 'blueprint';
@@ -153,18 +169,25 @@ export interface ThreatSourceFeed extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      indicators: $ObjectMetadata.Link<IndicatorOfCompromise, true>;
+      producedIndicators: $ObjectMetadata.Link<IndicatorOfCompromise, true>;
+      sourceFeed: $ObjectMetadata.Link<CollectionRun, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,21 +233,27 @@ export interface ThreatSourceFeed extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnabled'
+       *   display name: 'IsActive'
        */
-      isEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastPolled'
+       *   display name: 'LastCollectionRun'
        */
-      lastPolled: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastCollectionRun: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReliabilityTier'
+       *   display name: 'OntologyVerificationState'
        */
-      reliabilityTier: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

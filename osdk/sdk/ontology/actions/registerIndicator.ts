@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerIndicator {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     confidenceScore: {
       displayName: 'ConfidenceScore';
       multiplicity: false;
@@ -65,11 +71,23 @@ export namespace registerIndicator {
       nullable: false;
       type: 'string';
     };
-    lastUpdated: {
-      displayName: 'LastUpdated';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceFeedId: {
+      displayName: 'SourceFeedId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     tlpClass: {
       displayName: 'TlpClass';
@@ -92,9 +110,11 @@ export namespace registerIndicator {
   };
 
   /**
-   * Registers a new IOC indicator into the registry with confidence score and TLP classification.
+   * Create a new IOC record in the registry with confidence score, TLP classification, and source feed attribution.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -113,7 +133,11 @@ export namespace registerIndicator {
 
     readonly indicatorValue: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceFeedId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly tlpClass?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -125,7 +149,7 @@ export namespace registerIndicator {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new IOC indicator into the registry with confidence score and TLP classification.
+     * Create a new IOC record in the registry with confidence score, TLP classification, and source feed attribution.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerIndicator.Params,
@@ -140,12 +164,13 @@ export namespace registerIndicator {
 }
 
 /**
- * Registers a new IOC indicator into the registry with confidence score and TLP classification.
+ * Create a new IOC record in the registry with confidence score, TLP classification, and source feed attribution.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"double">} confidenceScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -155,7 +180,9 @@ export namespace registerIndicator {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} indicatorType
  * @param {ActionParam.PrimitiveType<"string">} indicatorValue
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [sourceFeedId]
  * @param {ActionParam.PrimitiveType<"string">} [tlpClass]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace registerIndicator {
 export interface registerIndicator extends ActionDefinition<registerIndicator.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerIndicator';
-    description: 'Registers a new IOC indicator into the registry with confidence score and TLP classification.';
+    description: 'Create a new IOC record in the registry with confidence score, TLP classification, and source feed attribution.';
     displayName: 'Register Indicator';
     modifiedEntities: {
       IndicatorOfCompromise: {

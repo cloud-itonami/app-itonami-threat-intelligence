@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ThreatCampaign } from './ThreatCampaign.js';
+import type { IndicatorOfCompromise } from './IndicatorOfCompromise.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,42 +17,52 @@ import type {
 
 export namespace ThreatActor {
   export type PropertyKeys =
-    | 'actorAlias'
-    | 'actorType'
+    | 'actorAliases'
+    | 'actorName'
     | 'attributionConfidence'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'firstObserved'
     | 'governanceStatus'
-    | 'knownTactics'
+    | 'isActive'
+    | 'lastActivity'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly campaigns: ThreatCampaign.ObjectSet;
+    readonly attributedActor: $SingleLinkAccessor<IndicatorOfCompromise>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorAlias'
+     *   display name: 'ActorAliases'
      */
-    readonly actorAlias: $PropType['string'] | undefined;
+    readonly actorAliases: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ActorType'
+     *   display name: 'ActorName'
      */
-    readonly actorType: $PropType['string'] | undefined;
+    readonly actorName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'AttributionConfidence'
      */
     readonly attributionConfidence: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +102,27 @@ export namespace ThreatActor {
     /**
      *   property status: active
      *
-     *   display name: 'KnownTactics'
+     *   display name: 'IsActive'
      */
-    readonly knownTactics: $PropType['string'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastActivity'
+     */
+    readonly lastActivity: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface ThreatActor extends $ObjectTypeDefinition {
     strictProps: ThreatActor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ThreatActor';
-    description: 'A known cybercrime actor, group, or entity associated with one or more campaigns and indicators.';
+    description: 'A known cybercrime actor or group tracked in the intelligence registry with attribution metadata.';
     displayName: 'Threat Actor';
     icon: {
       type: 'blueprint';
@@ -146,13 +174,13 @@ export interface ThreatActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      campaigns: $ObjectMetadata.Link<ThreatCampaign, true>;
+      attributedActor: $ObjectMetadata.Link<IndicatorOfCompromise, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,21 +189,27 @@ export interface ThreatActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActorAlias'
+       *   display name: 'ActorAliases'
        */
-      actorAlias: $PropertyDef<'string', 'nullable', 'single'>;
+      actorAliases: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ActorType'
+       *   display name: 'ActorName'
        */
-      actorType: $PropertyDef<'string', 'nullable', 'single'>;
+      actorName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'AttributionConfidence'
        */
       attributionConfidence: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +249,27 @@ export interface ThreatActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'KnownTactics'
+       *   display name: 'IsActive'
        */
-      knownTactics: $PropertyDef<'string', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastActivity'
+       */
+      lastActivity: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
