@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { IndicatorOfCompromise } from './IndicatorOfCompromise.js';
-import type { ThreatActor } from './ThreatActor.js';
 import type { VulnerabilityRecord } from './VulnerabilityRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,39 +18,41 @@ import type {
 
 export namespace ThreatCampaign {
   export type PropertyKeys =
-    | 'campaignDescription'
     | 'campaignName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'endedAt'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isActive'
+    | 'lastUpdated'
+    | 'objective'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'severityLevel'
     | 'startedAt'
-    | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly actors: $SingleLinkAccessor<ThreatActor>;
-    readonly indicators: IndicatorOfCompromise.ObjectSet;
-    readonly vulnerabilities: VulnerabilityRecord.ObjectSet;
+    readonly exploitingCampaign: $SingleLinkAccessor<VulnerabilityRecord>;
+    readonly parentCampaign: $SingleLinkAccessor<IndicatorOfCompromise>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CampaignDescription'
-     */
-    readonly campaignDescription: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'CampaignName'
      */
     readonly campaignName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,12 +65,6 @@ export namespace ThreatCampaign {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EndedAt'
-     */
-    readonly endedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -91,6 +86,36 @@ export namespace ThreatCampaign {
     /**
      *   property status: active
      *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastUpdated'
+     */
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Objective'
+     */
+    readonly objective: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SeverityLevel'
      */
     readonly severityLevel: $PropType['string'] | undefined;
@@ -100,12 +125,6 @@ export namespace ThreatCampaign {
      *   display name: 'StartedAt'
      */
     readonly startedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +167,7 @@ export interface ThreatCampaign extends $ObjectTypeDefinition {
     strictProps: ThreatCampaign.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ThreatCampaign';
-    description: 'A coordinated cybercrime campaign or operation that groups related indicators and actors under a common objective.';
+    description: 'A coordinated threat operation grouping multiple indicators and actors under a common objective.';
     displayName: 'Threat Campaign';
     icon: {
       type: 'blueprint';
@@ -157,15 +176,14 @@ export interface ThreatCampaign extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      actors: $ObjectMetadata.Link<ThreatActor, false>;
-      indicators: $ObjectMetadata.Link<IndicatorOfCompromise, true>;
-      vulnerabilities: $ObjectMetadata.Link<VulnerabilityRecord, true>;
+      exploitingCampaign: $ObjectMetadata.Link<VulnerabilityRecord, false>;
+      parentCampaign: $ObjectMetadata.Link<IndicatorOfCompromise, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,15 +192,15 @@ export interface ThreatCampaign extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CampaignDescription'
-       */
-      campaignDescription: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'CampaignName'
        */
       campaignName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,12 +213,6 @@ export interface ThreatCampaign extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EndedAt'
-       */
-      endedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,6 +234,36 @@ export interface ThreatCampaign extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastUpdated'
+       */
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Objective'
+       */
+      objective: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SeverityLevel'
        */
       severityLevel: $PropertyDef<'string', 'nullable', 'single'>;
@@ -231,12 +273,6 @@ export interface ThreatCampaign extends $ObjectTypeDefinition {
        *   display name: 'StartedAt'
        */
       startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

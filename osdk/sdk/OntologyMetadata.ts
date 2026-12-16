@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/cybercrime-ioc-registry-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/threat-intelligence-ioc-registry-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-threat-intelligence-v1';
 /**

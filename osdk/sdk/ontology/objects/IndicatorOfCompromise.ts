@@ -1,9 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ThreatSourceFeed } from './ThreatSourceFeed.js';
+import type { ThreatActor } from './ThreatActor.js';
 import type { ThreatCampaign } from './ThreatCampaign.js';
-import type { CollectionRun } from './CollectionRun.js';
+import type { ThreatSourceFeed } from './ThreatSourceFeed.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,6 +21,7 @@ import type {
 
 export namespace IndicatorOfCompromise {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'confidenceScore'
     | 'createdAt'
     | 'egressPermitted'
@@ -28,18 +31,28 @@ export namespace IndicatorOfCompromise {
     | 'governanceStatus'
     | 'indicatorType'
     | 'indicatorValue'
-    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceFeedId'
     | 'tlpClass'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly campaigns: $SingleLinkAccessor<ThreatCampaign>;
-    readonly collectionRuns: $SingleLinkAccessor<CollectionRun>;
-    readonly sourceFeeds: $SingleLinkAccessor<ThreatSourceFeed>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly indicators: ThreatActor.ObjectSet;
+    readonly indicatorsViaIndicatorPartOfCampaign: ThreatCampaign.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sourceFeed: $SingleLinkAccessor<ThreatSourceFeed>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,9 +110,21 @@ export namespace IndicatorOfCompromise {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceFeedId'
+     */
+    readonly sourceFeedId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,8 +173,8 @@ export interface IndicatorOfCompromise extends $ObjectTypeDefinition {
     strictProps: IndicatorOfCompromise.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IndicatorOfCompromise';
-    description: 'A single cybercrime-related indicator of compromise such as an IP address, domain, URL, file hash, email address, or CVE identifier.';
-    displayName: 'IOC Indicator';
+    description: 'A single IOC artifact (IP, domain, URL, file hash, email, or CVE) registered in the threat intelligence registry with confidence and TLP classification.';
+    displayName: 'Indicator of Compromise';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,20 +182,28 @@ export interface IndicatorOfCompromise extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      campaigns: $ObjectMetadata.Link<ThreatCampaign, false>;
-      collectionRuns: $ObjectMetadata.Link<CollectionRun, false>;
-      sourceFeeds: $ObjectMetadata.Link<ThreatSourceFeed, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      indicators: $ObjectMetadata.Link<ThreatActor, true>;
+      indicatorsViaIndicatorPartOfCampaign: $ObjectMetadata.Link<ThreatCampaign, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sourceFeed: $ObjectMetadata.Link<ThreatSourceFeed, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +261,21 @@ export interface IndicatorOfCompromise extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'OntologyVerificationState'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceFeedId'
+       */
+      sourceFeedId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

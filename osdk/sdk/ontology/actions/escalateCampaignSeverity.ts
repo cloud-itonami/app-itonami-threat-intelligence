@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace escalateCampaignSeverity {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    campaignDescription: {
-      displayName: 'CampaignDescription';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     campaignName: {
       displayName: 'CampaignName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -34,12 +34,6 @@ export namespace escalateCampaignSeverity {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    endedAt: {
-      displayName: 'EndedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
     };
     entityId: {
       displayName: 'EntityId';
@@ -59,6 +53,36 @@ export namespace escalateCampaignSeverity {
       nullable: false;
       type: 'string';
     };
+    isActive: {
+      displayName: 'IsActive';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    lastUpdated: {
+      displayName: 'LastUpdated';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    objective: {
+      displayName: 'Objective';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     severityLevel: {
       displayName: 'SeverityLevel';
       multiplicity: false;
@@ -70,12 +94,6 @@ export namespace escalateCampaignSeverity {
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
-    };
-    status: {
-      displayName: 'Status';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,18 +110,16 @@ export namespace escalateCampaignSeverity {
   };
 
   /**
-   * Raises the severity level of a threat campaign based on expanded scope or increased impact.
+   * Raise the severity level of an active campaign based on expanded scope or confirmed impact.
    */
   export interface Params {
-    readonly campaignDescription: ActionParam.PrimitiveType<'string'>;
-
     readonly campaignName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly endedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -111,11 +127,19 @@ export namespace escalateCampaignSeverity {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly objective: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly severityLevel: ActionParam.PrimitiveType<'string'>;
 
     readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly status?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace escalateCampaignSeverity {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Raises the severity level of a threat campaign based on expanded scope or increased impact.
+     * Raise the severity level of an active campaign based on expanded scope or confirmed impact.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: escalateCampaignSeverity.Params,
@@ -140,30 +164,33 @@ export namespace escalateCampaignSeverity {
 }
 
 /**
- * Raises the severity level of a threat campaign based on expanded scope or increased impact.
+ * Raise the severity level of an active campaign based on expanded scope or confirmed impact.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} campaignDescription
  * @param {ActionParam.PrimitiveType<"string">} campaignName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} [endedAt]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"string">} objective
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} severityLevel
  * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
- * @param {ActionParam.PrimitiveType<"string">} [status]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface escalateCampaignSeverity extends ActionDefinition<escalateCampaignSeverity.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'escalateCampaignSeverity';
-    description: 'Raises the severity level of a threat campaign based on expanded scope or increased impact.';
+    description: 'Raise the severity level of an active campaign based on expanded scope or confirmed impact.';
     displayName: 'Escalate Campaign Severity';
     modifiedEntities: {
       ThreatCampaign: {

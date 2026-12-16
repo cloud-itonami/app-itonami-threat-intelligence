@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-threat-intelligence
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.threatintelligenceiocregistry.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-threat-intelligence")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 2499)
+    (:md/sha256 "7dc3d516af844da710ef3f8c8615d270e68349c5d333c619471849ae83a178c1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "appview/README.md")
+    (:md/role :readme)
+    (:md/bytes 449)
+    (:md/sha256 "cf44b6a989b99b04c963870a816ea83940b278fdaef371cf99f02b95dfecf859"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 11289)
+    (:md/sha256 "ed39c2b7cec2d26e3fd5576c482b08147b4e520480c5e38ac2de2bd696df8287"))
+
+)

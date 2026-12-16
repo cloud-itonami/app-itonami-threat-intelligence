@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace retireIndicator {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     confidenceScore: {
       displayName: 'ConfidenceScore';
       multiplicity: false;
@@ -65,11 +71,23 @@ export namespace retireIndicator {
       nullable: false;
       type: 'string';
     };
-    lastUpdated: {
-      displayName: 'LastUpdated';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceFeedId: {
+      displayName: 'SourceFeedId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     tlpClass: {
       displayName: 'TlpClass';
@@ -92,9 +110,11 @@ export namespace retireIndicator {
   };
 
   /**
-   * Marks an existing indicator as inactive when it is no longer considered relevant or has been superseded.
+   * Mark an indicator as inactive and record the retirement timestamp, removing it from active query results.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -113,7 +133,11 @@ export namespace retireIndicator {
 
     readonly indicatorValue: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceFeedId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly tlpClass?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -125,7 +149,7 @@ export namespace retireIndicator {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks an existing indicator as inactive when it is no longer considered relevant or has been superseded.
+     * Mark an indicator as inactive and record the retirement timestamp, removing it from active query results.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: retireIndicator.Params,
@@ -140,12 +164,13 @@ export namespace retireIndicator {
 }
 
 /**
- * Marks an existing indicator as inactive when it is no longer considered relevant or has been superseded.
+ * Mark an indicator as inactive and record the retirement timestamp, removing it from active query results.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"double">} confidenceScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -155,7 +180,9 @@ export namespace retireIndicator {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} indicatorType
  * @param {ActionParam.PrimitiveType<"string">} indicatorValue
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [sourceFeedId]
  * @param {ActionParam.PrimitiveType<"string">} [tlpClass]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace retireIndicator {
 export interface retireIndicator extends ActionDefinition<retireIndicator.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'retireIndicator';
-    description: 'Marks an existing indicator as inactive when it is no longer considered relevant or has been superseded.';
+    description: 'Mark an indicator as inactive and record the retirement timestamp, removing it from active query results.';
     displayName: 'Retire Indicator';
     modifiedEntities: {
       IndicatorOfCompromise: {

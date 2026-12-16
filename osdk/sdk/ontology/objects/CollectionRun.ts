@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IndicatorOfCompromise } from './IndicatorOfCompromise.js';
+import type { ThreatSourceFeed } from './ThreatSourceFeed.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +17,39 @@ import type {
 
 export namespace CollectionRun {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'durationSeconds'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'indicatorsIngested'
-    | 'indicatorsRetired'
-    | 'indicatorsUpdated'
-    | 'runStatus'
+    | 'indicatorsCollected'
+    | 'indicatorsDeduplicated'
+    | 'indicatorsNew'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'runTimestamp'
+    | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ingestedIndicators: IndicatorOfCompromise.ObjectSet;
+    readonly collectionRuns: ThreatSourceFeed.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DurationSeconds'
+     *   display name: 'CreatedAt'
      */
-    readonly durationSeconds: $PropType['integer'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +77,45 @@ export namespace CollectionRun {
     /**
      *   property status: active
      *
-     *   display name: 'IndicatorsIngested'
+     *   display name: 'IndicatorsCollected'
      */
-    readonly indicatorsIngested: $PropType['integer'] | undefined;
+    readonly indicatorsCollected: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IndicatorsRetired'
+     *   display name: 'IndicatorsDeduplicated'
      */
-    readonly indicatorsRetired: $PropType['integer'] | undefined;
+    readonly indicatorsDeduplicated: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IndicatorsUpdated'
+     *   display name: 'IndicatorsNew'
      */
-    readonly indicatorsUpdated: $PropType['integer'] | undefined;
+    readonly indicatorsNew: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly runStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RunTimestamp'
      */
     readonly runTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface CollectionRun extends $ObjectTypeDefinition {
     strictProps: CollectionRun.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CollectionRun';
-    description: 'A single execution of the indicator collector that ingests new indicators from one or more threat source feeds.';
+    description: 'A single execution of a source feed collector, tracking ingestion metrics and outcomes.';
     displayName: 'Collection Run';
     icon: {
       type: 'blueprint';
@@ -153,13 +167,13 @@ export interface CollectionRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ingestedIndicators: $ObjectMetadata.Link<IndicatorOfCompromise, true>;
+      collectionRuns: $ObjectMetadata.Link<ThreatSourceFeed, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,15 +182,15 @@ export interface CollectionRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DurationSeconds'
+       *   display name: 'CreatedAt'
        */
-      durationSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +218,45 @@ export interface CollectionRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IndicatorsIngested'
+       *   display name: 'IndicatorsCollected'
        */
-      indicatorsIngested: $PropertyDef<'integer', 'nullable', 'single'>;
+      indicatorsCollected: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IndicatorsRetired'
+       *   display name: 'IndicatorsDeduplicated'
        */
-      indicatorsRetired: $PropertyDef<'integer', 'nullable', 'single'>;
+      indicatorsDeduplicated: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IndicatorsUpdated'
+       *   display name: 'IndicatorsNew'
        */
-      indicatorsUpdated: $PropertyDef<'integer', 'nullable', 'single'>;
+      indicatorsNew: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      runStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RunTimestamp'
        */
       runTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

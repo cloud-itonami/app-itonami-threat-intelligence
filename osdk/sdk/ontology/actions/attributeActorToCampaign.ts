@@ -11,23 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace attributeActorToCampaign {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actorAlias: {
-      displayName: 'ActorAlias';
+    campaignName: {
+      displayName: 'CampaignName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    actorType: {
-      displayName: 'ActorType';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
-    };
-    attributionConfidence: {
-      displayName: 'AttributionConfidence';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,23 +47,53 @@ export namespace attributeActorToCampaign {
       nullable: false;
       type: 'string';
     };
-    firstObserved: {
-      displayName: 'FirstObserved';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    knownTactics: {
-      displayName: 'KnownTactics';
+    isActive: {
+      displayName: 'IsActive';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    lastUpdated: {
+      displayName: 'LastUpdated';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    objective: {
+      displayName: 'Objective';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    severityLevel: {
+      displayName: 'SeverityLevel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    startedAt: {
+      displayName: 'StartedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +110,12 @@ export namespace attributeActorToCampaign {
   };
 
   /**
-   * Links a threat actor to a specific campaign with an attribution confidence score.
+   * Link a threat actor to a campaign with attribution confidence, establishing the actor-campaign relationship.
    */
   export interface Params {
-    readonly actorAlias: ActionParam.PrimitiveType<'string'>;
+    readonly campaignName: ActionParam.PrimitiveType<'string'>;
 
-    readonly actorType: ActionParam.PrimitiveType<'string'>;
-
-    readonly attributionConfidence: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +125,21 @@ export namespace attributeActorToCampaign {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly firstObserved?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly knownTactics?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly objective: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly severityLevel: ActionParam.PrimitiveType<'string'>;
+
+    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace attributeActorToCampaign {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Links a threat actor to a specific campaign with an attribution confidence score.
+     * Link a threat actor to a campaign with attribution confidence, establishing the actor-campaign relationship.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: attributeActorToCampaign.Params,
@@ -132,32 +164,36 @@ export namespace attributeActorToCampaign {
 }
 
 /**
- * Links a threat actor to a specific campaign with an attribution confidence score.
+ * Link a threat actor to a campaign with attribution confidence, establishing the actor-campaign relationship.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} actorAlias
- * @param {ActionParam.PrimitiveType<"string">} actorType
- * @param {ActionParam.PrimitiveType<"double">} attributionConfidence
+ * @param {ActionParam.PrimitiveType<"string">} campaignName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [firstObserved]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [knownTactics]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"string">} objective
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} severityLevel
+ * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface attributeActorToCampaign extends ActionDefinition<attributeActorToCampaign.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'attributeActorToCampaign';
-    description: 'Links a threat actor to a specific campaign with an attribution confidence score.';
+    description: 'Link a threat actor to a campaign with attribution confidence, establishing the actor-campaign relationship.';
     displayName: 'Attribute Actor to Campaign';
     modifiedEntities: {
-      ThreatActor: {
+      ThreatCampaign: {
         created: true;
         modified: false;
       };
